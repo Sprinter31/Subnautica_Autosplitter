@@ -268,6 +268,20 @@
         Snack2 = 4521, // 0x000011A9
         Snack3 = 4522, // 0x000011AA
         Coffee = 4523, // 0x000011AB
+        CuredPeeper = 4600, // 0x000011F8
+        CuredHoleFish = 4601, // 0x000011F9
+        CuredGarryFish = 4602, // 0x000011FA
+        CuredReginald = 4603, // 0x000011FB
+        CuredBladderfish = 4604, // 0x000011FC
+        CuredHoverfish = 4605, // 0x000011FD
+        CuredSpadefish = 4606, // 0x000011FE
+        CuredBoomerang = 4607, // 0x000011FF
+        CuredEyeye = 4608, // 0x00001200
+        CuredOculus = 4609, // 0x00001201
+        CuredHoopfish = 4610, // 0x00001202
+        CuredSpinefish = 4611, // 0x00001203
+        CuredLavaEyeye = 4612, // 0x00001204
+        CuredLavaBoomerang = 4613, // 0x00001205
         Poster = 6005, // 0x00001775
     }
 }
