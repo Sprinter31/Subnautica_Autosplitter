@@ -132,5 +132,19 @@
         CookedSpinefish = 4517, // 0x000011A5
         CookedLavaEyeye = 4518, // 0x000011A6
         CookedLavaBoomerang = 4519, // 0x000011A7
+        CuredPeeper = 4600, // 0x000011F8
+        CuredHoleFish = 4601, // 0x000011F9
+        CuredGarryFish = 4602, // 0x000011FA
+        CuredReginald = 4603, // 0x000011FB
+        CuredBladderfish = 4604, // 0x000011FC
+        CuredHoverfish = 4605, // 0x000011FD
+        CuredSpadefish = 4606, // 0x000011FE
+        CuredBoomerang = 4607, // 0x000011FF
+        CuredEyeye = 4608, // 0x00001200
+        CuredOculus = 4609, // 0x00001201
+        CuredHoopfish = 4610, // 0x00001202
+        CuredSpinefish = 4611, // 0x00001203
+        CuredLavaEyeye = 4612, // 0x00001204
+        CuredLavaBoomerang = 4613, // 0x00001205
     }
 }
