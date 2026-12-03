@@ -542,35 +542,37 @@ namespace LiveSplit.Subnautica
             TryInitializeModTimerPointers(force: true);
         }
 
-        private void TryInitializeModTimerPointers(bool force = false)
-        {
-            if (ModTimerDetected || mono == null || pointerFactory == null)
-                return;
+    private void TryInitializeModTimerPointers(bool force = false)
+    {
+        if (ModTimerDetected || mono == null || pointerFactory == null)
+        return;
 
-            DateTime now = DateTime.UtcNow;
-            if (!force && now < nextModTimerDetectionUtc)
-                return;
+        DateTime now = DateTime.UtcNow;
+        if (!force && now < nextModTimerDetectionUtc)
+        return;
 
-            nextModTimerDetectionUtc = now.AddSeconds(1);
+        nextModTimerDetectionUtc = now.AddSeconds(1);
 
-            var helper = mono as UnityHelperTask.UnityHelperBase;
-            if (helper == null)
-                return;
+        var helper = mono as UnityHelperTask.UnityHelperBase;
+        if (helper == null)
+        return;
 
-            IntPtr modImage = helper.TryFindImageOnce(
-                "SubnauticaSpeedrunningMod.Runtime",
-                "SubnauticaSpeedrunningMod.Runtime.dll");
-            if (modImage == IntPtr.Zero)
-                return;
+        IntPtr modImage = helper.TryFindImageOnce(
+        "SubnauticaSpeedrunningMod",
+        "SubnauticaSpeedrunningMod.dll");
+        const string timerClass = "ItsFrosti.SpeedrunningMod.RunTracking.SingleplayerRunRuntimeHost";
 
-            const string timerClass = "SubnauticaSpeedrunningMod.Runtime.RunTracking.SingleplayerRunRuntimeHost";
-            ModElapsedSeconds = pointerFactory.Make<double>(modImage, timerClass, "_elapsedSeconds");
-            ModTimerArmed = pointerFactory.Make<bool>(modImage, timerClass, "_timerArmed");
-            ModTimerRunning = pointerFactory.Make<bool>(modImage, timerClass, "_timerRunning");
-            ModTimerCompleted = pointerFactory.Make<bool>(modImage, timerClass, "_timerCompleted");
-            ModTimerDetected = true;
-            logger.Log("Subnautica Speedrunning Mod timer detected");
-        }
+        if (modImage == IntPtr.Zero
+        || helper.TryFindClassOnce(timerClass, modImage) == IntPtr.Zero)
+        return;
+
+        ModElapsedSeconds = pointerFactory.Make<double>(modImage, timerClass, "_elapsedSeconds");
+        ModTimerArmed = pointerFactory.Make<bool>(modImage, timerClass, "_timerArmed");
+        ModTimerRunning = pointerFactory.Make<bool>(modImage, timerClass, "_timerRunning");
+        ModTimerCompleted = pointerFactory.Make<bool>(modImage, timerClass, "_timerCompleted");
+        ModTimerDetected = true;
+        logger.Log("Subnautica Speedrunning Mod timer detected (SNSR Mod Loader)");
+    }
 
         private void ResetModTimerPointers()
         {
