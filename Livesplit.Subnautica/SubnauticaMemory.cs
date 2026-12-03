@@ -197,6 +197,8 @@ namespace LiveSplit.Subnautica
                 { SplitName.PortalSplit,          () => isPortalLoading.Current && !isPortalLoading.Old && IsWithinBounds(portalBounds) },
                 { SplitName.HatchSplit,           () => isEggsHatching.Current && !isEggsHatching.Old },
                 { SplitName.CureSplit,            () => TimeCured.New > TimeCured.Old },
+                { SplitName.CinematicEndSplit, ()=> !IsAnimationPlaying.New && IsAnimationPlaying.Old },
+                { SplitName.CinematicStartSplit, ()=> IsAnimationPlaying.New && !IsAnimationPlaying.Old },
                 { SplitName.NeptuneLaunchPlatform,() => (TechType)CraftedNode.New == TechType.RocketBase && CraftedNode.Changed },
                 { SplitName.GantrySplit,          () => KnownTech.Contains(TechType.RocketStage1) && !KnownTechOld.Contains(TechType.RocketStage1) },
                 { SplitName.BoostersSplit,        () => KnownTech.Contains(TechType.RocketStage2) && !KnownTechOld.Contains(TechType.RocketStage2) },
