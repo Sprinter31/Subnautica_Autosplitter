@@ -1,4 +1,4 @@
-﻿using LiveSplit.ComponentUtil;
+﻿﻿using LiveSplit.ComponentUtil;
 using LiveSplit.Model;
 using System;
 using System.Collections.Generic;
