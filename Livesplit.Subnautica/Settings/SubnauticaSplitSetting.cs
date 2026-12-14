@@ -193,6 +193,8 @@ namespace LiveSplit.Subnautica
         EnterBaseSplit,
         [Description("Exit Base"), ToolTip("Splits when you exit a constructed base")]
         ExitBaseSplit,
+        [Description("Builder Loop Lifepod Return"), ToolTip("Splits when you return to the Lifepod with 3 or 4 Table Coral Samples and no Builder Tool in your inventory")]
+        BuilderLoopLifepodReturnSplit,
     }
     public class ToolTipAttribute : Attribute
     {

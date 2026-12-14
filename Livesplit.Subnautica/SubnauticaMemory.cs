@@ -230,6 +230,7 @@ namespace LiveSplit.Subnautica
                 { SplitName.ThrowFlareSplit,      () => IsFlareThrowDrop() },
                 { SplitName.EnterBaseSplit,       () => CurrentSub.New != IntPtr.Zero && CurrentSub.Old == IntPtr.Zero && CurrentSubIsBase.New },
                 { SplitName.ExitBaseSplit,        () => CurrentSub.Old != IntPtr.Zero && CurrentSub.New == IntPtr.Zero && CurrentSubIsBase.Old },
+                { SplitName.BuilderLoopLifepodReturnSplit, () => IsAnimationPlaying.New && !IsAnimationPlaying.Old && BiomeString.New == "safeShallows" && GetPlayerItemCount(TechType.JeweledDiskPiece) >= 3 && GetPlayerItemCount(TechType.JeweledDiskPiece) <= 4 && GetPlayerItemCount(TechType.Builder) == 0 },
             };
         }
 
@@ -570,6 +571,7 @@ namespace LiveSplit.Subnautica
                       SplitName.SGLShallowsSplit,
                       SplitName.UpperTabletSplit,
                       SplitName.AuroraExitSplit,
+                      SplitName.BuilderLoopLifepodReturnSplit,
                       SplitName.HCGSparseSplit) ||
                       settings.Reset)
                 UpdatePosition();
