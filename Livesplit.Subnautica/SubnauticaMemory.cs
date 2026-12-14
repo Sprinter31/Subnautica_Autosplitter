@@ -214,7 +214,7 @@ namespace LiveSplit.Subnautica
                 { SplitName.GunDeathSplit,        () => Health.New <= 0 && Health.Old > 0 && BiomeString.New == "Precursor_Gun_ControlRoom" },
                 { SplitName.SparseDeathSplit,     () => Health.New <= 0 && Health.Old > 0 && new[] { "sparseReef", "seaTreaderPath", "seaTreaderPath_wreck" }.Contains(BiomeString.New) },
                 { SplitName.SGLBaseSplit,         () => isNotInWater.Current && !isNotInWater.Old && IsWithinBounds(SGLBaseBounds) },
-                { SplitName.SGLShallowsSplit,     () => !isNotInWater.Current && IsAnimationPlaying.New && IsWithinBounds(SGLBaseBounds) && PlayerInventory.ContainsKey(TechType.DoubleTank) },
+                { SplitName.SGLShallowsSplit,     () => CurrentSub.Old != IntPtr.Zero && CurrentSub.New == IntPtr.Zero && CurrentSubIsBase.Old && GetPlayerItemCount(TechType.JeweledDiskPiece) >= 1 && GetPlayerItemCount(TechType.CrashPowder) >= 1 && GetPlayerItemCount(TechType.Battery) >= 1 && (GetPlayerItemCount(TechType.FiberMesh) >= 2 || GetPlayerItemCount(TechType.FirstAidKit) >= 2) },
                 { SplitName.UpperTabletSplit,     () => PlayerInventory.GetCount(TechType.PrecursorKey_Purple) > PlayerInventoryOld.GetCount(TechType.PrecursorKey_Purple) && IsWithinBounds(upperTabletBounds) },
                 { SplitName.IonUnstuckSplit,      () => IsAnimationPlaying.New && !IsAnimationPlaying.Old && BiomeString.New == "PrecursorThermalRoom" },
                 { SplitName.PCFPoolSplit,         () => BiomeString.New == "Prison_Aquarium_Upper" && BiomeString.Old == "Prison_Moonpool" },
@@ -556,8 +556,11 @@ namespace LiveSplit.Subnautica
                 CurrentSubIsBase.ForceUpdate();
             }
 
-            if (Needs(SplitName.SGLBaseSplit, SplitName.SGLShallowsSplit))
-                isNotInWater.Update(game.Process);
+            if (Needs(SplitName.SGLShallowsSplit))
+            {
+                CurrentSub.ForceUpdate();
+                CurrentSubIsBase.ForceUpdate();
+            }        
 
             if (Needs(SplitName.ThrowFlareSplit))
                 UpdateFlareThrowState();

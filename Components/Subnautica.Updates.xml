@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <updates>
+    <update version="2.3.8.0">
+		<files>
+			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
+		</files>
+		<changelog>
+			<change>Update Glitchless Shallows Split Conditions</change>
+		</changelog>
+	</update>
     <update version="2.3.7.0">
 		<files>
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
