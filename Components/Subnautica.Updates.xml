@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <updates>
+    <update version="2.3.9.0">
+		<files>
+			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
+		</files>
+		<changelog>
+			<change>Add Repair Lifepod Radio Split</change>
+            <change>Add Repair Lifepod Secondary Systems Split</change>
+		</changelog>
+	</update>
     <update version="2.3.8.0">
 		<files>
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>

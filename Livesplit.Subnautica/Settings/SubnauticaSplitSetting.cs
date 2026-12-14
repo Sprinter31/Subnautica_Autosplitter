@@ -195,6 +195,10 @@ namespace LiveSplit.Subnautica
         ExitBaseSplit,
         [Description("Builder Loop Lifepod Return"), ToolTip("Splits when you return to the Lifepod with 3 or 4 Table Coral Samples and no Builder Tool in your inventory")]
         BuilderLoopLifepodReturnSplit,
+        [Description("Repair Secondary Systems"), ToolTip("Splits when you Repair the Lifepod Secondary Systems")]
+        RepairSecondarySystemsSplit,
+        [Description("Repair Radio"), ToolTip("Splits when you Repair the Lifepod Radio")]
+        RepairRadioSplit,
     }
     public class ToolTipAttribute : Attribute
     {
