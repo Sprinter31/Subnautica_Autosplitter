@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <updates>
+    <update version="2.3.11.0">
+		<files>
+			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
+		</files>
+		<changelog>
+			<change>Added Cured Fish to Inventory Items and Crafables</change>
+            <change>Added Rocket Based Blueprints to Unlockable</change>
+            <change>Added Cinematic Start and End Split</change>
+		</changelog>
+	</update>
     <update version="2.3.10.0">
 		<files>
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
@@ -14,8 +24,8 @@
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
 		</files>
 		<changelog>
-			<change>Add Repair Lifepod Radio Split</change>
-            <change>Add Repair Lifepod Secondary Systems Split</change>
+			<change>Added Repair Lifepod Radio Split</change>
+            <change>Added Repair Lifepod Secondary Systems Split</change>
 		</changelog>
 	</update>
     <update version="2.3.8.0">
@@ -31,7 +41,7 @@
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
 		</files>
 		<changelog>
-			<change>Add Builder Loop Lifepod Return Split</change>
+			<change>Added Builder Loop Lifepod Return Split</change>
 		</changelog>
 	</update>
     <update version="2.3.6.0">
@@ -39,7 +49,7 @@
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
 		</files>
 		<changelog>
-			<change>Add Enter and Exit Base Split with Current Sub Memory</change>
+			<change>Added Enter and Exit Base Split with Current Sub Memory</change>
 		</changelog>
 	</update>
     <update version="2.3.5.0">

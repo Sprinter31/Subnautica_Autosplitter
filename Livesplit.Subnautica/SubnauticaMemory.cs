@@ -239,6 +239,8 @@ namespace LiveSplit.Subnautica
                 { SplitName.BuilderLoopLifepodReturnSplit, () => IsAnimationPlaying.New && !IsAnimationPlaying.Old && GetPlayerItemCount(TechType.JeweledDiskPiece) >= 3 && GetPlayerItemCount(TechType.JeweledDiskPiece) <= 4 && GetPlayerItemCount(TechType.Builder) == 0 },
                 { SplitName.RepairSecondarySystemsSplit,     () => string.Equals(BiomeString.New, "Lifepod", StringComparison.OrdinalIgnoreCase) && ( string.Equals(ActiveToolName.New, "welder", StringComparison.OrdinalIgnoreCase) || string.Equals(ActiveToolName.Old, "welder", StringComparison.OrdinalIgnoreCase)) && DamageEffectsShowing.Old && !DamageEffectsShowing.New },
                 { SplitName.RepairRadioSplit,     () => string.Equals(BiomeString.New, "Lifepod", StringComparison.OrdinalIgnoreCase) && (string.Equals(ActiveToolName.New, "welder", StringComparison.OrdinalIgnoreCase) || string.Equals(ActiveToolName.Old, "welder", StringComparison.OrdinalIgnoreCase)) && RepairProgress.Old >= 0.9f && RepairProgress.New == 0f && !(DamageEffectsShowing.Old && !DamageEffectsShowing.New) },
+                { SplitName.CinematicEndSplit, ()=> !IsAnimationPlaying.New && IsAnimationPlaying.Old },
+                { SplitName.CinematicStartSplit, ()=> IsAnimationPlaying.New && !IsAnimationPlaying.Old },
             };
         }
 

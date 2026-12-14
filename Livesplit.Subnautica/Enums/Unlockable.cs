@@ -229,5 +229,9 @@
         AramidFibers,
         PowerCell,
         AdvancedWiringKit,
+        RocketBaseLadder,
+        RocketStage1,
+        RocketStage2,
+        RocketStage3,
     }
 }
