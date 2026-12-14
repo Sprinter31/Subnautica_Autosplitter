@@ -56,6 +56,7 @@ namespace LiveSplit.Subnautica
         public Pointer<bool> RadiationFixed;        
         public Pointer<bool> IsPlayerJumping;   
         public Pointer<bool> IsDying;
+        public Pointer<bool> DevConsoleOpen;
         public Pointer<bool> PDAIsInUse;
         public Pointer<bool> CurrentSubIsBase;
 
@@ -64,6 +65,8 @@ namespace LiveSplit.Subnautica
         public Pointer<float> TimeToStartCountdown;
         public Pointer<float> TimeToStartWarning;
         public Pointer<float> TimeOfLastToolUseAnim;
+        public Pointer<float> DayNightSpeed;
+        public Pointer<double> TimePassed;
         public Pointer<float> RepairProgress;
 
         public Pointer<IntPtr> CurrentSub;
@@ -135,6 +138,7 @@ namespace LiveSplit.Subnautica
 
         private UnityHelperTask unityTask;
 
+        #region Split Stuff
         public SubnauticaMemory(LiveSplitState state, SubnauticaComponent component, Logger logger, SubnauticaSettings settings) : base(logger)
         {            
             //EncyMappingMarch2023 = Assembly.GetExecutingAssembly().ReadAllLinesFromResource("Livesplit.Subnautica.Resources.EncyMappingMarch2023.txt");
@@ -243,6 +247,7 @@ namespace LiveSplit.Subnautica
                 { SplitName.RepairRadioSplit,     () => string.Equals(BiomeString.New, "Lifepod", StringComparison.OrdinalIgnoreCase) && (string.Equals(ActiveToolName.New, "welder", StringComparison.OrdinalIgnoreCase) || string.Equals(ActiveToolName.Old, "welder", StringComparison.OrdinalIgnoreCase)) && RepairProgress.Old >= 0.9f && RepairProgress.New == 0f && !(DamageEffectsShowing.Old && !DamageEffectsShowing.New) },
                 { SplitName.CinematicEndSplit, ()=> !IsAnimationPlaying.New && IsAnimationPlaying.Old },
                 { SplitName.CinematicStartSplit, ()=> IsAnimationPlaying.New && !IsAnimationPlaying.Old },
+                { SplitName.AnyPortalSplit,          () => isPortalLoading.Current && !isPortalLoading.Old },
             };
         }
 
@@ -262,7 +267,7 @@ namespace LiveSplit.Subnautica
 
             return true;
         }
-
+        #endregion Split Stuff
         #region Memory stuff
         private void GetGameVersion()
         {
@@ -464,12 +469,19 @@ namespace LiveSplit.Subnautica
             PDAIsInUse = ptrFactory.Make<bool>(playerPdaPtr, off_pdaIsInUse);
             PDATab = ptrFactory.Make<int>("uGUI_PDA", "<main>k__BackingField", "tabOpen");
             #endregion PDATab
+            #region Dev Console
+            DevConsoleOpen = ptrFactory.Make<bool>("DevConsole", "instance", "state");
+            #endregion Dev Console
             #region Damage Effects Showing
             DamageEffectsShowing = ptrFactory.Make<bool>("EscapePod", "main", "damageEffectsShowing");
             #endregion Damage Effects Showing
             #region Repair Progress
             RepairProgress = ptrFactory.Make<float>("HandReticle", "main", "cachedProgress");
             #endregion Repair Progress
+            #region Day Night Time
+            DayNightSpeed = ptrFactory.Make<float>("DayNightCycle", "main", "_dayNightSpeed");
+            TimePassed = ptrFactory.Make<double>("DayNightCycle", "main", "timePassedAsDouble");
+            #endregion Day Night Time
             #region Game Mode
             GameMode = ptrFactory.Make<int>("GameModeUtils", "currentGameMode");
             #endregion Game Mode

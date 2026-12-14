@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <updates>
+    <update version="2.4.1.0">
+		<files>
+			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
+		</files>
+		<changelog>
+			<change>Update Survival Start to work on All Versions using Day Night Cycle Timings</change>
+            <change>Added Console Opening to Creative Start</change>
+            <change>Added Enter Any Portal Split</change>
+		</changelog>
+	</update>
     <update version="2.4.0.0">
 		<files>
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>

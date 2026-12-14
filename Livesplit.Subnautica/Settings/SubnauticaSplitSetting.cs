@@ -203,6 +203,8 @@ namespace LiveSplit.Subnautica
         CinematicEndSplit,
         [Description("Cinematic Start"), ToolTip("Splits when you start a cinematic, for example lifepod hatch animation/cutscene")]
         CinematicStartSplit,
+        [Description("Enter Any Portal"), ToolTip("Splits when you enter any alien portal on the map")]
+        AnyPortalSplit,
     }
     public class ToolTipAttribute : Attribute
     {
