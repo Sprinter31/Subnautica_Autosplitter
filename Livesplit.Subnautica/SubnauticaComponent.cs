@@ -18,6 +18,8 @@ namespace LiveSplit.Subnautica
         private readonly LiveSplitState _state;
         private readonly TimerModel timerModel;
         private double? survivalStartPausedTime;
+        private bool usingModGameTime;
+        private bool modCompletionHandled;
         public readonly HashSet<SubnauticaSplit> alreadySplit = new HashSet<SubnauticaSplit>();
 
         public SubnauticaComponent(LiveSplitState state) : base(state)
@@ -60,6 +62,7 @@ namespace LiveSplit.Subnautica
             if (!ok || !memory.pointersInitialized)
                 return false;
 
+            UpdateModGameTime();
             TryResetOnMainMenu();
 
             return true;
@@ -67,6 +70,9 @@ namespace LiveSplit.Subnautica
 
         public override bool Start()
         {
+            if (UseModGameTime)
+                return false;
+
             if (memory.startedTimerBefore || !memory.pointersInitialized)
                 return false;
 
@@ -144,6 +150,13 @@ namespace LiveSplit.Subnautica
             if (!memory.pointersInitialized)
                 return false;
 
+            if (UseModGameTime && memory.ModTimerCompleted.New && !modCompletionHandled)
+            {
+                modCompletionHandled = true;
+                logger.Log("Subnautica Speedrunning Mod timer completed");
+                return true;
+            }
+
             var splits = settings.Splits;
             
             for (int i = 0; i < splits.Count; i++)
@@ -194,7 +207,52 @@ namespace LiveSplit.Subnautica
             }
         }
 
-        public override bool Loading() => memory.ShouldPause();
+        private bool UseModGameTime => settings.SRCLoadtimes
+            && _state.CurrentTimingMethod == TimingMethod.GameTime
+            && memory.IsModTimerActive;
+
+        public override bool Loading() => UseModGameTime || memory.ShouldPause();
+
+        private void UpdateModGameTime()
+        {
+            if (!UseModGameTime)
+            {
+                if (usingModGameTime)
+                    logger.Log("Subnautica Speedrunning Mod timer no longer active; restored portal load removal");
+
+                usingModGameTime = false;
+                return;
+            }
+
+            double elapsedSeconds = memory.ModElapsedSeconds.New;
+            if (double.IsNaN(elapsedSeconds) || double.IsInfinity(elapsedSeconds) || elapsedSeconds < 0d)
+                return;
+
+            if (!memory.ModTimerCompleted.New)
+                modCompletionHandled = false;
+
+            bool modClockStarted = memory.ModTimerRunning.New
+                || memory.ModRealTimeElapsedSeconds.New > memory.ModRealTimeElapsedSeconds.Old;
+
+            if (modClockStarted && _state.CurrentPhase == TimerPhase.NotRunning)
+            {
+                timer.Start();
+                logger.Log("LiveSplit started from Subnautica Speedrunning Mod timer");
+            }
+
+            if (_state.CurrentPhase != TimerPhase.NotRunning)
+            {
+                if (!timer.CurrentState.IsGameTimeInitialized)
+                    timer.InitializeGameTime();
+
+                timer.CurrentState.SetGameTime(TimeSpan.FromSeconds(elapsedSeconds));
+            }
+
+            if (!usingModGameTime)
+                logger.Log("Using Subnautica Speedrunning Mod timer for LiveSplit Game Time");
+
+            usingModGameTime = true;
+        }
 
         private void TryResetOnMainMenu()
         {
@@ -247,6 +305,8 @@ namespace LiveSplit.Subnautica
         {
             alreadySplit.Clear();
             survivalStartPausedTime = null;
+            usingModGameTime = false;
+            modCompletionHandled = false;
             memory.startedTimerBefore = false;
         }
 

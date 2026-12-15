@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <updates>
+    <update version="2.4.2.0">
+		<files>
+			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
+		</files>
+		<changelog>
+			<change>Update SRC Loadtimes to use the Speedrun Mods in-game timer when available</change>
+		</changelog>
+	</update>
     <update version="2.4.1.0">
 		<files>
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
