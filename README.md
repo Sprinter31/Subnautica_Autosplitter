@@ -43,7 +43,7 @@ To enable it, right-click LiveSplit, go to Compare Against, and select Game Time
 ## Others
 
 - **Warn On Reset if Gold** – Shows a warning before automatically resetting when better times
-- **SRC Loadtimes** – When using this setting and comparing against Game Time on Livepslit, this setting will pause the game time during portal loading to match the load times estimated by the moderators on speedrun.com (may be inaccurate)
+- **SRC Loadtimes** – When using this setting and comparing against Game Time on Livepslit, this setting will pause the game time during portal loading to match the load times estimated by the moderators on speedrun.com (may be inaccurate) | or when using the BetterRNG and Race Speedrunning Mod it will use its in-game timer
 - **Ordered Splits** (LiveSplit) – Auto Splits will get assigned to the LiveSplit splits and will only auto split when the corresponding LiveSplit split is active
 - **Ordered Splits** (Auto-Splits) – Auto Splits will trigger one after another in predefined order
 
