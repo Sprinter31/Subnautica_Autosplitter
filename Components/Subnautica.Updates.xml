@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <updates>
+    <update version="2.4.3.0">
+		<files>
+			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>
+		</files>
+		<changelog>
+			<change>Update Aurora Death Split to Exclude Bases and Cyclops to prevent splits near the entrance of the Aurora for Glitchelss</change>
+            <change>Add Enter and Exit Cyclops Splits</change>
+            <change>Updated 2021 Hatch Split Deep Pointer for FMOD</change>
+        </changelog>
+	</update>
     <update version="2.4.2.0">
 		<files>
 			<file path="Components/LiveSplit.Subnautica.dll" status="changed"/>

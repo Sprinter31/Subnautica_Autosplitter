@@ -160,5 +160,18 @@
         CragField,
         wreck,
         Void,
+        BloodKelpTwo_Cave,
+        GrandReef_Cave,
+        KelpForest_Cave,
+        SafeShallows_WreckInterior,
+        SparseReef_Cave,
+        WreckInterior,
+        jellyshroomCaves_Entrance,
+        safeShallows_Cave,
+        inactiveLavaZone,
+        unassigned,
+        observatory,
+        generatorRoom,
+        PrecursorGun,
     }
 }

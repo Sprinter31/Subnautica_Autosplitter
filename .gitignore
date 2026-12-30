@@ -10,3 +10,5 @@ Livesplit.Subnautica/External/
 *.sln.docstates
 
 *.ps1
+
+/LDBiome/

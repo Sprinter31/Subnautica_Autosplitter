@@ -60,6 +60,7 @@ namespace LiveSplit.Subnautica
         public Pointer<bool> DevConsoleOpen;
         public Pointer<bool> PDAIsInUse;
         public Pointer<bool> CurrentSubIsBase;
+        private Pointer<bool> currentSubIsCyclops;
 
         public Pointer<float> TimeCured;
         public Pointer<float> Health;
@@ -138,7 +139,7 @@ namespace LiveSplit.Subnautica
         LegacyDictOffsets legacy_off;
 
         public MemoryWatcher<bool> isPortalLoading = new MemoryWatcher<bool>(IntPtr.Zero);
-        // public MemoryWatcher<bool> isEggsHatching = new MemoryWatcher<bool>(IntPtr.Zero); // Legacy FMOD Hatch Split watcher
+        public MemoryWatcher<bool> isEggsHatching = new MemoryWatcher<bool>(IntPtr.Zero);
         public MemoryWatcher<bool> isNotInWater = new MemoryWatcher<bool>(IntPtr.Zero);
         public MemoryWatcher<float> walkDir = new MemoryWatcher<float>(IntPtr.Zero);
         public MemoryWatcher<float> strafeDir = new MemoryWatcher<float>(IntPtr.Zero);
@@ -221,8 +222,7 @@ namespace LiveSplit.Subnautica
                 { SplitName.RocketSplit,          () => RocketLaunching.New && !RocketLaunching.Old },
                 { SplitName.PCFTabletSplit,       () => IsAnimationPlaying.New && !IsAnimationPlaying.Old && IsWithinBounds(PCFEntrBounds) },
                 { SplitName.PortalSplit,          () => isPortalLoading.Current && !isPortalLoading.Old && IsWithinBounds(portalBounds) },
-                // { SplitName.HatchSplit,        () => isEggsHatching.Current && !isEggsHatching.Old }, // Legacy FMOD Hatch Split
-                { SplitName.HatchSplit,           () => currentInventoryChanges.TryGetValue(TechType.HatchingEnzymes, out int delta) && delta < 0 && !IsPDAInventoryOpen() && BiomeString.New == "Prison_Aquarium" },
+                { SplitName.HatchSplit,           () => isEggsHatching.Current && !isEggsHatching.Old },
                 { SplitName.CureSplit,            () => TimeCured.New > TimeCured.Old },
                 { SplitName.NeptuneLaunchPlatform,() => (TechType)CraftedNode.New == TechType.RocketBase && CraftedNode.Changed },
                 { SplitName.GantrySplit,          () => KnownTech.Contains(TechType.RocketStage1) && !KnownTechOld.Contains(TechType.RocketStage1) },
@@ -232,7 +232,7 @@ namespace LiveSplit.Subnautica
                 { SplitName.BaseFloodSplit,       () => baseFlooding && !baseFloodingOld },
                 { SplitName.LeaveKelpForestSplit, () => IsWithinBounds(teethBounds) && !IsWithinBounds(teethBounds, old: true) && PlayerInventory.ContainsKey(TechType.CreepvinePiece) },
                 { SplitName.FourToothSplit,       () => PlayerInventory.GetCount(TechType.StalkerTooth) == 4 && PlayerInventoryOld.GetCount(TechType.StalkerTooth) != 4 },
-                { SplitName.AuroraDeathSplit,     () => !component.alreadySplit.Select(s => s.SplitName).Contains(SplitName.AuroraBiomeSplit) && Health.New <= 0 && Health.Old > 0 && new[] { "crashedShip", "generatorRoom" }.Contains(BiomeString.New)},
+                { SplitName.AuroraDeathSplit,     () => Health.New <= 0 && Health.Old > 0 && (CurrentSub.New == IntPtr.Zero || (!CurrentSubIsBase.New && !currentSubIsCyclops.New)) && (BiomeString.New == "crashedShip" || BiomeString.New == "generatorRoom") && !component.alreadySplit.Any(s => s.SplitName == SplitName.AuroraBiomeSplit) },
                 { SplitName.RocketUnlockSplit,    () => KnownTech.Contains(TechType.RocketBase) && !KnownTechOld.Contains(TechType.RocketBase) },
                 { SplitName.MountainDescendSplit, () => IsWithinBounds(mountainBounds) && !IsWithinBounds(mountainBounds, old: true) },
                 { SplitName.IonDeathSplit,        () => Health.New <= 0 && Health.Old > 0 && new[] { "Precursor_LavaCastleBase", "PrecursorThermalRoom" }.Contains(BiomeString.New) },
@@ -255,6 +255,8 @@ namespace LiveSplit.Subnautica
                 { SplitName.ThrowFlareSplit,      () => IsFlareThrowDrop() },
                 { SplitName.EnterBaseSplit,       () => CurrentSub.New != IntPtr.Zero && CurrentSub.Old == IntPtr.Zero && CurrentSubIsBase.New },
                 { SplitName.ExitBaseSplit,        () => CurrentSub.Old != IntPtr.Zero && CurrentSub.New == IntPtr.Zero && CurrentSubIsBase.Old },
+                { SplitName.EnterCyclopsSplit,    () => currentSubIsCyclops.New && !currentSubIsCyclops.Old && CurrentSub.New != IntPtr.Zero && !IsLoadingScreenShowing.New },
+                { SplitName.ExitCyclopsSplit,     () => !currentSubIsCyclops.New && currentSubIsCyclops.Old && CurrentSub.Old != IntPtr.Zero && !IsLoadingScreenShowing.New },
                 { SplitName.BuilderLoopLifepodReturnSplit, () => IsAnimationPlaying.New && !IsAnimationPlaying.Old && GetPlayerItemCount(TechType.JeweledDiskPiece) >= 3 && GetPlayerItemCount(TechType.JeweledDiskPiece) <= 4 && GetPlayerItemCount(TechType.Builder) == 0 },
                 { SplitName.RepairSecondarySystemsSplit,     () => string.Equals(BiomeString.New, "Lifepod", StringComparison.OrdinalIgnoreCase) && ( string.Equals(ActiveToolName.New, "welder", StringComparison.OrdinalIgnoreCase) || string.Equals(ActiveToolName.Old, "welder", StringComparison.OrdinalIgnoreCase)) && DamageEffectsShowing.Old && !DamageEffectsShowing.New },
                 { SplitName.RepairRadioSplit,     () => string.Equals(BiomeString.New, "Lifepod", StringComparison.OrdinalIgnoreCase) && (string.Equals(ActiveToolName.New, "welder", StringComparison.OrdinalIgnoreCase) || string.Equals(ActiveToolName.Old, "welder", StringComparison.OrdinalIgnoreCase)) && RepairProgress.Old >= 0.9f && RepairProgress.New == 0f && !(DamageEffectsShowing.Old && !DamageEffectsShowing.New) },
@@ -335,8 +337,10 @@ namespace LiveSplit.Subnautica
             #region Current Sub
             CurrentSub = ptrFactory.Make<IntPtr>("Player", "main", "_currentSub");
             Pointer<IntPtr> lastSub = ptrFactory.Make<IntPtr>("Player", "main", "lastValidSub");
-            int off_subRootIsBase = mono.GetFieldOffset(mono.FindClass("SubRoot"), "isBase");
+            IntPtr subRoot = mono.FindClass("SubRoot");
+            int off_subRootIsBase = mono.GetFieldOffset(subRoot, "isBase");
             CurrentSubIsBase = ptrFactory.Make<bool>(CurrentSub, off_subRootIsBase);
+            currentSubIsCyclops = ptrFactory.Make<bool>(CurrentSub, mono.GetFieldOffset(subRoot, "isCyclops"));
             lastSubIsBase = ptrFactory.Make<bool>(lastSub, off_subRootIsBase);
 
             int off_baseRootFlood = mono.GetFieldOffset(mono.FindClass("BaseRoot"), "flood");
@@ -552,7 +556,7 @@ namespace LiveSplit.Subnautica
 
             #region Memory Watchers
             DeepPointer portalLoadingPtr;
-            // DeepPointer hatchPtr; // Legacy FMOD Hatch Split pointer
+            DeepPointer hatchPtr;
             DeepPointer notInWaterPtr;
             DeepPointer walkDirPtr;
             DeepPointer strafePtr;
@@ -564,7 +568,7 @@ namespace LiveSplit.Subnautica
             {
                 case GameVersion.Sept2018:
                     portalLoadingPtr = new DeepPointer("Subnautica.exe", 0x142B740, 0x8, 0x10, 0x30, 0x1F8, 0x28, 0x28);
-                    // hatchPtr = new DeepPointer("fmodstudio.dll", 0x304A30, 0x88, 0x18, 0x158, 0x498, 0x108);
+                    hatchPtr = new DeepPointer("fmodstudio.dll", 0x304A30, 0x88, 0x18, 0x158, 0x498, 0x108);
                     notInWaterPtr = new DeepPointer("Subnautica.exe", 0x14BC6A0, 0x7C);
                     walkDirPtr = new DeepPointer("Subnautica.exe", 0x142B8C8, 0x158, 0x40, 0xA0);
                     strafePtr = new DeepPointer("Subnautica.exe", 0x142B8C8, 0x158, 0x40, 0x160);
@@ -576,7 +580,7 @@ namespace LiveSplit.Subnautica
                 case GameVersion.Dec2021:
                     portalLoadingPtr = new DeepPointer("UnityPlayer.dll", 0x1690CD0, 0x8, 0x8, 0x38, 0x230, 0x28, 0x28);
                     notInWaterPtr = new DeepPointer(IntPtr.Zero); // Not Used so Not Looked For
-                    // hatchPtr = new DeepPointer(IntPtr.Zero); // Not Used Because it was Not Found
+                    hatchPtr = new DeepPointer("fmodstudio.dll", 0x2B6830, 0x7E8, 0x258, 0x170, 0x4D8, 0xA0, 0x28);
                     walkDirPtr = new DeepPointer("UnityPlayer.dll", 0x1690A88, 0x30, 0x98);
                     strafePtr = new DeepPointer("UnityPlayer.dll", 0x1690A88, 0x30, 0x150);
                     posXPtr = new DeepPointer("UnityPlayer.dll", 0x168DB40, 0xAE0);
@@ -586,7 +590,7 @@ namespace LiveSplit.Subnautica
 
                 default: // GameVersion.Mar2023
                     portalLoadingPtr = new DeepPointer("UnityPlayer.dll", 0x17FBE70, 0x10, 0x10, 0x30, 0x1F8, 0x28, 0x28);
-                    // hatchPtr = new DeepPointer("fmodstudio.dll", 0x2CED70, 0x78, 0x18, 0x190, 0x4D8, 0xB0, 0x20, 0x28);
+                    hatchPtr = new DeepPointer("fmodstudio.dll", 0x2CED70, 0x78, 0x18, 0x190, 0x4D8, 0xB0, 0x20, 0x28);
                     notInWaterPtr = new DeepPointer("UnityPlayer.dll", 0x18AB130, 0x48, 0x0, 0x68);
                     walkDirPtr = new DeepPointer("UnityPlayer.dll", 0x17FBC28, 0x30, 0x98);
                     strafePtr = new DeepPointer("UnityPlayer.dll", 0x17FBC28, 0x30, 0x150);
@@ -597,7 +601,7 @@ namespace LiveSplit.Subnautica
             }
 
             isPortalLoading = new MemoryWatcher<bool>(portalLoadingPtr);
-            // isEggsHatching = new MemoryWatcher<bool>(hatchPtr); // Legacy FMOD Hatch Split watcher
+            isEggsHatching = new MemoryWatcher<bool>(hatchPtr);
             isNotInWater = new MemoryWatcher<bool>(notInWaterPtr);
             walkDir = new MemoryWatcher<float>(walkDirPtr);
             strafeDir = new MemoryWatcher<float>(strafePtr);
@@ -667,19 +671,15 @@ namespace LiveSplit.Subnautica
 
             isPortalLoading.Update(game.Process);
 
-            // if (Needs(SplitName.HatchSplit)) // Legacy FMOD Hatch Split watcher
-            //     isEggsHatching.Update(game.Process);
+            if (Needs(SplitName.HatchSplit))
+                isEggsHatching.Update(game.Process);
            
-            if (Needs(SplitName.EnterBaseSplit, SplitName.ExitBaseSplit))
+            if (Needs(SplitName.EnterBaseSplit, SplitName.ExitBaseSplit, SplitName.SGLShallowsSplit,
+                      SplitName.EnterCyclopsSplit, SplitName.ExitCyclopsSplit))
             {
                 CurrentSub.ForceUpdate();
                 CurrentSubIsBase.ForceUpdate();
-            }
-
-            if (Needs(SplitName.SGLShallowsSplit))
-            {
-                CurrentSub.ForceUpdate();
-                CurrentSubIsBase.ForceUpdate();
+                currentSubIsCyclops.ForceUpdate();
             }        
 
             if (Needs(SplitName.ThrowFlareSplit))
@@ -699,7 +699,6 @@ namespace LiveSplit.Subnautica
                 UpdatePosition();
 
             if (Needs(SplitName.Inventory,
-                      SplitName.HatchSplit,
                       SplitName.FullInventorySplit,
                       SplitName.ThrowFlareSplit,
                       SplitName.LeaveKelpForestSplit,
@@ -936,7 +935,7 @@ namespace LiveSplit.Subnautica
             return (PDAIsInUse?.New ?? false)
                 && (LiveSplit.Subnautica.PDATab)PDATab.New == LiveSplit.Subnautica.PDATab.Inventory;
         }
-        
+
         private void UpdateEncyclopedia()
         {
             EncyclopediaOld = Encyclopedia;

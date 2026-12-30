@@ -153,7 +153,7 @@ namespace LiveSplit.Subnautica
         BaseFloodSplit,
         [Description("Gun Death"), ToolTip("Splits when you die in the gun room")]
         GunDeathSplit,
-        [Description("Aurora Death"), ToolTip("Splits when you die in the Aurora")]
+        [Description("Aurora Death"), ToolTip("Splits on death in an Aurora biome, excluding bases and the Cyclops")]
         AuroraDeathSplit,
         [Description("Sparse Death"), ToolTip("Splits when you die in the biomes: Sea Treader Path or Sparse Reef")]
         SparseDeathSplit,
@@ -205,6 +205,10 @@ namespace LiveSplit.Subnautica
         CinematicStartSplit,
         [Description("Enter Any Portal"), ToolTip("Splits when you enter any alien portal on the map")]
         AnyPortalSplit,
+        [Description("Enter Cyclops"), ToolTip("Splits when you enter a Cyclops")]
+        EnterCyclopsSplit,
+        [Description("Exit Cyclops"), ToolTip("Splits when you leave a Cyclops")]
+        ExitCyclopsSplit,
     }
     public class ToolTipAttribute : Attribute
     {
